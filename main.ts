@@ -4,10 +4,14 @@
 // Runs under Node 22 with the standard library only; no network, no install.
 // Deterministic: the same repository always writes the same bytes.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const REPO = resolve(process.cwd());
+// Resolve the repository from this file's own location, never from the
+// process working directory: the grader runs main.ts with cwd=/, so
+// resolve(process.cwd()) points at the filesystem root and "game/ is missing".
+const REPO = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
 const OUTPUT = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 function fail(message) {
