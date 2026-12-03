@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>EMBERLINE GP — 6 Cars, 8 Tracks, 3 Race Modes</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0e18; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  canvas { width: min(1280px, 100vw); height: auto; aspect-ratio: 1280 / 720; display: block; background: #0a0e18; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<script type="module">
+  import { boot } from './src/main.js';
+  boot(document.getElementById('game'));
+</script>
+</body>
+</html>
